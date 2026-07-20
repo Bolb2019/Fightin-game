@@ -4,6 +4,7 @@ var input_up = "up_p1"
 var input_down = "down_p1"
 var input_left = "left_p1"
 var input_right = "right_p1"
+var input_jump = "up_p1"
 var input_basic_attack = "basic_attack_p1"
 
 var attack_direction = "right"
@@ -28,6 +29,7 @@ func _ready() -> void:
 		input_down = "down_p2"
 		input_left = "left_p2"
 		input_right = "right_p2"
+		input_jump = "jump_p2"
 		input_basic_attack = "basic_attack_p2"
 
 	if name == "Player_1":
@@ -64,11 +66,15 @@ func grav_and_fric(delta):
 		velocity.x = 0
 	
 func do_movement():
+	var jumptime = 0
 	#MOVEMENT
 	#--basic--
-	if Input.is_action_pressed(input_up):
+	if Input.is_action_pressed(input_jump):
 		if is_on_floor():
+			jumptime = 10
+		if jumptime > 0:
 			velocity.y = JUMP_VELOCITY
+	if Input.is_action_pressed(input_up):
 		attack_direction = "up"
 	if Input.is_action_pressed(input_left):
 		if velocity.x > -MAX_MOVE_VELOCITY:
@@ -79,7 +85,6 @@ func do_movement():
 			velocity.x += MOVE_VELOCITY
 		attack_direction = "right"
 	if Input.is_action_pressed(input_down):
-		velocity.y -= JUMP_VELOCITY/15
 		attack_direction = "down"
 	
 	#--expert--
