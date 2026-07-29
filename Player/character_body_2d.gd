@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 	
 	do_movement()
 	knockback_dir()
+	
 	do_attacks()
 	
 	grav_and_fric(delta)
@@ -100,27 +101,30 @@ func do_attacks():
 			$Attack_left/CollisionShape2D.disabled = false
 			can_attack = false
 			await get_tree().create_timer(0.4).timeout
-			can_attack = true
 			$Attack_left/CollisionShape2D.disabled = true
 			$Attack_left.visible = false
+			await get_tree().create_timer(0.2).timeout
+			can_attack = true
 			
 		if attack_direction == "right":
 			$Attack_right.visible = true
 			$Attack_right/CollisionShape2D.disabled = false
 			can_attack = false
 			await get_tree().create_timer(0.4).timeout
-			can_attack = true
 			$Attack_right/CollisionShape2D.disabled = true
 			$Attack_right.visible = false
+			await get_tree().create_timer(0.2).timeout
+			can_attack = true
 			
 		if attack_direction == "up":
 			$Attack_up.visible = true
 			$Attack_up/CollisionShape2D.disabled = false
 			can_attack = false
 			await get_tree().create_timer(0.4).timeout
-			can_attack = true
 			$Attack_up/CollisionShape2D.disabled = true
 			$Attack_up.visible = false
+			await get_tree().create_timer(0.2).timeout
+			can_attack = true
 			
 		if attack_direction == "down":
 			$Attack_down.visible = true
@@ -130,7 +134,8 @@ func do_attacks():
 			can_attack = true
 			$Attack_down/CollisionShape2D.disabled = true
 			$Attack_down.visible = false
-		
+			await get_tree().create_timer(0.2).timeout
+			can_attack = true
 	#--expert--
 	
 	#--impossible--
@@ -169,7 +174,7 @@ func knockback_dir():
 	else:
 		ATTACK_KNOCKBACK["Attack_left"].y = -120
 		ATTACK_KNOCKBACK["Attack_right"].y = -120
-	print(ATTACK_KNOCKBACK["Attack_up"])
+	#print(ATTACK_KNOCKBACK["Attack_up"])
 
 func _apply_knockback(area: Area2D) -> void:
 	var knockback = ATTACK_KNOCKBACK.get(area.name, Vector2.ZERO)
