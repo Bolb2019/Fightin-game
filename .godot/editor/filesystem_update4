@@ -1,2 +1,5 @@
 res://Player/Player.tscn
 res://Player/character_body_2d.gd
+res://Main/win.gd
+res://Main/Main.tscn
+res://UI/menu.gd
