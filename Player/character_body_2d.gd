@@ -85,6 +85,7 @@ func do_movement():
 			velocity.x += MOVE_VELOCITY
 		attack_direction = "right"
 	if Input.is_action_pressed(input_down):
+		velocity.y -= JUMP_VELOCITY/15
 		attack_direction = "down"
 	
 	#--expert--

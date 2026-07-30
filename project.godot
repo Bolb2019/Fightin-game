@@ -13,7 +13,6 @@ config_version=5
 config/name="OneKey"
 run/main_scene="uid://dr1mkwa4nlntj"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
